@@ -1,0 +1,28 @@
+# Frontend Angular / Node
+frontend-estore/node_modules/
+frontend-estore/.angular/
+frontend-estore/dist/
+frontend-estore/build/
+
+# Backend Spring Boot / Maven
+backend-estore/target/
+
+# Fichiers secrets
+.env
+*.env
+frontend-estore/.env
+backend-estore/.env
+
+# Logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Fichiers système
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/

@@ -1,0 +1,41 @@
+<section class="auth-layout register-center">
+  <div class="auth-card glass-card register-card">
+    <span class="eyebrow">Create account</span>
+
+    <h2>Start shopping in minutes</h2>
+
+    <form [formGroup]="form" (ngSubmit)="submit()" class="form">
+      <label>
+        First name
+        <input formControlName="firstName" placeholder="Salma">
+      </label>
+
+      <label>
+        Last name
+        <input formControlName="lastName" placeholder="Boullouz">
+      </label>
+
+      <label>
+        Email
+        <input type="email" formControlName="email" placeholder="salma&#64;example.com">
+      </label>
+
+      <label>
+        Password
+        <input type="password" formControlName="password" placeholder="Minimum 4 characters">
+      </label>
+
+      <div class="alert error" *ngIf="error">
+        {{ error }}
+      </div>
+
+      <button class="btn primary full" [disabled]="loading || form.invalid">
+        {{ loading ? 'Creating...' : 'Create account' }}
+      </button>
+    </form>
+
+    <p class="muted center">
+      Already registered? <a routerLink="/login">Login</a>
+    </p>
+  </div>
+</section>

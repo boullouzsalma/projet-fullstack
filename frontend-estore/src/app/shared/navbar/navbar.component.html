@@ -1,0 +1,41 @@
+<nav class="navbar">
+  <a routerLink="/" class="brand" aria-label="SabMarket home">
+    <span class="brand-mark logo-image" aria-hidden="true">
+      <img src="assets/sab-logo.png" alt="SabMarket logo">
+    </span>
+    <span class="brand-copy"><b>Sab Market</b></span>
+  </a>
+
+  <form class="nav-search search-glass" (ngSubmit)="submitSearch()" role="search">
+    <span class="search-icon" aria-hidden="true">⌕</span>
+    <input aria-label="Search products" name="navSearch" [(ngModel)]="searchTerm" placeholder="Search products, brands and more...">
+    <button type="submit" class="search-shortcut" aria-label="Search">↵</button>
+  </form>
+
+  <div class="nav-links">
+    <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">Home</a>
+    <a routerLink="/catalog" routerLinkActive="active">Catalog</a>
+    <a routerLink="/cart" routerLinkActive="active">Cart</a>
+    <a routerLink="/orders" routerLinkActive="active">Orders</a>
+    <a routerLink="/profile" routerLinkActive="active">Profile</a>
+    <a *ngIf="auth.isAdmin()" routerLink="/admin/products" routerLinkActive="active">Admin</a>
+  </div>
+
+  <div class="nav-actions" *ngIf="user$ | async as user; else guest">
+    <button class="theme-switch" type="button" (click)="toggleTheme()" [attr.aria-label]="theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'">
+      <span class="theme-sun">☀</span><span class="theme-moon">☾</span><i></i>
+    </button>
+    <span class="user-pill">{{ user.fullName }}</span>
+    <button class="btn ghost" (click)="logout()">Logout</button>
+  </div>
+
+  <ng-template #guest>
+    <div class="nav-actions">
+      <button class="theme-switch" type="button" (click)="toggleTheme()" [attr.aria-label]="theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'">
+        <span class="theme-sun">☀</span><span class="theme-moon">☾</span><i></i>
+      </button>
+      <a class="btn ghost" routerLink="/login">Login</a>
+      <a class="btn primary" routerLink="/register">Register</a>
+    </div>
+  </ng-template>
+</nav>

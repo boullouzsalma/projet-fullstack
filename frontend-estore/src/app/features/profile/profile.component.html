@@ -1,0 +1,16 @@
+<section class="auth-layout">
+  <div class="auth-card glass-card wide profile-card">
+    <span class="eyebrow">My account</span>
+    <h2>Profile settings</h2>
+    <form [formGroup]="form" (ngSubmit)="save()" class="form two-cols">
+      <label>First name<input formControlName="firstName"></label>
+      <label>Last name<input formControlName="lastName"></label>
+      <label>Phone<input formControlName="phone"></label>
+      <label>City<input formControlName="city"></label>
+      <label class="full-row">Address<input formControlName="address"></label>
+      <label class="full-row">Country<input formControlName="country"></label>
+      <div class="alert success full-row" *ngIf="message">{{ message }}</div>
+      <button class="btn primary full-row">Save profile</button>
+    </form>
+  </div>
+</section>

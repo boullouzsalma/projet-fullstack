@@ -1,0 +1,78 @@
+<section class="detail-layout" *ngIf="product">
+  <div class="detail-gallery glass-card">
+    <div class="detail-image">
+      <img
+        [src]="product.imageUrl"
+        [alt]="product.name"
+        [appImgFallback]="product.name + ' ' + product.categoryName"
+      >
+    </div>
+  </div>
+
+  <div class="detail-info glass-card">
+    <div class="detail-top">
+      <span class="tag">{{ product.categoryName }}</span>
+      <span class="stock-pill" [class.low-stock]="product.stock < 5">
+        {{ product.stock }} available
+      </span>
+    </div>
+
+    <h2>{{ product.name }}</h2>
+
+    <div class="review-line">
+      <span>★★★★★</span>
+      <small>4.8 average rating</small>
+    </div>
+
+    <p>{{ product.description }}</p>
+
+    <div class="price-box">
+      <small>Price</small>
+      <strong>{{ product.price | currency:'MAD':'symbol':'1.0-0' }}</strong>
+    </div>
+
+    <div class="buy-card">
+      <label>
+        Quantity
+        <input
+          type="number"
+          min="1"
+          [max]="product.stock"
+          [(ngModel)]="quantity"
+        >
+      </label>
+
+      <button
+        class="btn primary"
+        (click)="addToCart()"
+        [disabled]="product.stock === 0"
+      >
+        Add to cart
+      </button>
+    </div>
+
+    <div class="benefit-list">
+      <span>🚚 Free shipping</span>
+      <span>🛡️ Warranty included</span>
+      <span>🔒 Secure checkout</span>
+    </div>
+
+    <div class="alert success detail-alert" *ngIf="message">
+      {{ message }}
+    </div>
+  </div>
+</section>
+
+<section class="reviews-section glass-card" *ngIf="product">
+  <div class="section-head compact"><h3>Product reviews</h3><span>{{ reviews.length }} reviews</span></div>
+  <form class="review-form" [formGroup]="reviewForm" (ngSubmit)="submitReview()" *ngIf="auth.isLoggedIn(); else loginReview">
+    <select formControlName="rating"><option *ngFor="let r of [1,2,3,4,5]" [value]="r">{{ r }} stars</option></select>
+    <input formControlName="comment" placeholder="Write your review...">
+    <button class="btn primary" [disabled]="reviewForm.invalid">Send</button>
+  </form>
+  <ng-template #loginReview><p class="muted">Login to add a product review.</p></ng-template>
+  <div class="review-card" *ngFor="let review of reviews">
+    <div><b>{{ review.authorName }}</b><span>{{ '★'.repeat(review.rating) }}</span></div>
+    <p>{{ review.comment }}</p>
+  </div>
+</section>

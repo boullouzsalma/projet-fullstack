@@ -1,0 +1,37 @@
+<section class="section-head">
+  <div>
+    <span class="eyebrow">Orders</span>
+    <h2>Purchase history</h2>
+    <p class="muted">Track every order created from your cart.</p>
+  </div>
+</section>
+
+<div class="alert error" *ngIf="message">{{ message }}</div>
+
+<section class="orders-list" *ngIf="orders.length; else noOrders">
+  <article class="order-card" *ngFor="let order of orders">
+    <div class="order-head">
+      <div>
+        <b>#ORD-{{ order.id }}</b>
+        <small>{{ order.orderDate | date:'medium' }}</small>
+      </div>
+      <span class="status">{{ order.status }}</span>
+      <strong>{{ order.totalAmount | currency:'MAD':'symbol':'1.0-0' }}</strong>
+    </div>
+
+    <div class="order-item" *ngFor="let item of order.items">
+      <img [src]="item.imageUrl" [alt]="item.productName" [appImgFallback]="item.productName">
+      <span>{{ item.productName }}</span>
+      <small>x{{ item.quantity }}</small>
+      <b>{{ item.subtotal | currency:'MAD':'symbol':'1.0-0' }}</b>
+    </div>
+  </article>
+</section>
+
+<ng-template #noOrders>
+  <div class="empty-state" *ngIf="!message">
+    <h3>No orders yet</h3>
+    <p>Your orders will appear here after checkout.</p>
+    <a routerLink="/catalog" class="btn primary">Start shopping</a>
+  </div>
+</ng-template>

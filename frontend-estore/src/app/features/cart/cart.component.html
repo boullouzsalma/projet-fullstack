@@ -1,0 +1,23 @@
+<section class="section-head"><div><span class="eyebrow">Shopping bag</span><h2>Your cart</h2><p class="muted">Review your selected products before checkout.</p></div><a routerLink="/catalog" class="btn ghost">Continue shopping</a></section>
+<div class="alert error" *ngIf="message">{{ message }}</div>
+<section class="cart-layout" *ngIf="cart && cart.items.length; else emptyCart">
+  <div class="cart-items">
+    <article class="cart-item" *ngFor="let item of cart.items">
+      <img [src]="item.imageUrl" [alt]="item.productName" [appImgFallback]="item.productName">
+      <div><b>{{ item.productName }}</b><small>{{ item.availableStock }} in stock</small></div>
+      <strong>{{ item.unitPrice | currency:'MAD':'symbol':'1.0-0' }}</strong>
+      <input type="number" min="1" [max]="item.availableStock" [ngModel]="item.quantity" (ngModelChange)="update(item.id, $event)">
+      <strong>{{ item.subtotal | currency:'MAD':'symbol':'1.0-0' }}</strong>
+      <button class="icon-btn danger-text" (click)="remove(item.id)">Remove</button>
+    </article>
+  </div>
+  <aside class="summary-card">
+    <span class="eyebrow">Order summary</span>
+    <div class="summary-line"><span>Subtotal</span><b>{{ cart.total | currency:'MAD':'symbol':'1.0-0' }}</b></div>
+    <div class="summary-line"><span>Shipping</span><b>Free</b></div>
+    <div class="summary-line"><span>Estimated tax</span><b>{{ cart.total * 0.08 | currency:'MAD':'symbol':'1.0-0' }}</b></div>
+    <div class="summary-total"><span>Total</span><b>{{ cart.total * 1.08 | currency:'MAD':'symbol':'1.0-0' }}</b></div>
+    <button class="btn primary full" (click)="checkout()">Checkout</button>
+  </aside>
+</section>
+<ng-template #emptyCart><div class="empty-state"><h3>Your cart is empty</h3><p>Explore the catalog and add products to start your order.</p><a routerLink="/catalog" class="btn primary">Open catalog</a></div></ng-template>

@@ -1,0 +1,54 @@
+<section class="catalog-layout">
+  <aside class="filter-panel">
+    <span class="eyebrow">Filters</span>
+    <h3>Find your product</h3>
+    <label>Search
+      <input placeholder="Phone, laptop, headphones..." [(ngModel)]="keyword" (keyup.enter)="loadProducts()">
+    </label>
+    <label>Category
+      <select [(ngModel)]="selectedCategory" (change)="loadProducts()">
+        <option [ngValue]="undefined">All categories</option>
+        <option *ngFor="let category of categories" [ngValue]="category.id">{{ category.name }}</option>
+      </select>
+    </label>
+    <button class="btn primary full" (click)="loadProducts()">Apply filters</button>
+    <div class="rating-box"><b>Popular ratings</b><span>★★★★★ 5.0</span><span>★★★★☆ 4.0+</span><span>★★★☆☆ 3.0+</span></div>
+  </aside>
+
+  <div class="catalog-content">
+    <section class="section-head catalog-head">
+      <div>
+        <span class="eyebrow">SabMarket catalog</span>
+        <h2>{{ products.length }} products ready to order.</h2>
+        <p class="muted">Realistic product data, live stock, categories and fast cart actions.</p>
+      </div>
+      <a routerLink="/cart" class="btn ghost">Open cart</a>
+    </section>
+
+    <div class="alert success" *ngIf="message">{{ message }}</div>
+
+    <section class="product-grid premium-grid" *ngIf="products.length; else noProducts">
+      <article class="product-card premium-card" *ngFor="let product of products">
+        <a [routerLink]="['/products', product.id]" class="product-image">
+          <img [src]="product.imageUrl" [alt]="product.name" [appImgFallback]="product.name + ' ' + product.categoryName">
+          <span class="stock-badge" [class.low-stock]="product.stock < 5">{{ product.stock }} left</span>
+          <span class="heart-badge">♡</span>
+        </a>
+        <div class="product-body">
+          <div class="card-title-row"><span class="tag">{{ product.categoryName }}</span><span class="rating">★ 4.{{ product.id % 9 }}</span></div>
+          <h3>{{ product.name }}</h3>
+          <p>{{ product.description }}</p>
+          <div class="price-line compact"><b>{{ product.price | currency:'MAD':'symbol':'1.0-0' }}</b><small>incl. stock</small></div>
+          <div class="card-actions">
+            <a class="btn ghost" [routerLink]="['/products', product.id]">Details</a>
+            <button class="btn primary" (click)="add(product)" [disabled]="product.stock === 0">Add to cart</button>
+          </div>
+        </div>
+      </article>
+    </section>
+  </div>
+</section>
+
+<ng-template #noProducts>
+  <div class="empty-state">No products match your search. Try another keyword or category.</div>
+</ng-template>
